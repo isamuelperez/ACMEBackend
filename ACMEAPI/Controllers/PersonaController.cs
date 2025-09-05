@@ -15,6 +15,10 @@ namespace ACMEAPI.Controllers
             _unitOfWork = unitOfWork;
         }
 
+        /// <summary>
+        /// TipoDocumento: Cedula de Ciudadanía - Tarjeta de Identidad - Pasaporte - Cedula de Extranjería
+        /// </summary>
+
         [HttpPost("CreatePersonaNatural")]
         public async Task<ActionResult> Create(CreatePersonaNaturalRequest request)
         {
@@ -26,7 +30,9 @@ namespace ACMEAPI.Controllers
             return BadRequest(response);
         }
 
-
+        /// <summary>
+        /// TipoEmpresa:Sociedad Anónima - Limitada - Sociedad Colectiva - etc
+        /// </summary>
         [HttpPost("CreatePersonaJuridica")]
         public async Task<ActionResult> Create(CreatePersonaJudiricaRequest request)
         {

@@ -19,7 +19,7 @@ namespace ACME.Domain.Entities
         [Precision(18, 2)]
         public decimal Monto { get; set; }
         public string ? TipoMovimiento { get; set; }
-        public DateTime FechaTransaccion { get; set; }
-        public string ? NumeroTransaccionUnico { get; set; }
+        public DateTime FechaTransaccion { get; set; } = Convert.ToDateTime(DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        public string? NumeroTransaccionUnico { get; set; } = DateTime.Now.ToString("yyyyMMddHHmmssfff");
     }
 }

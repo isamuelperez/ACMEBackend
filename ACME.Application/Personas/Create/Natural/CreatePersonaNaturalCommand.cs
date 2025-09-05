@@ -1,5 +1,4 @@
-﻿using ACME.Application.Personas.Create.Judirica;
-using ACME.Application.Shared;
+﻿using ACME.Application.Shared;
 using ACME.Domain.Entities;
 using ACME.Domain.Interfaces;
 using System;
@@ -32,9 +31,9 @@ namespace ACME.Application.Personas.Create.Natural
                         FindBy(p => p.NumeroDocumento == request.NumeroDocumento)?.FirstOrDefault();
                     if (persona is null)
                     {
-                        var personaeCreate = _unitOfWork.GenericRepository<PersonaNatural>().AddAndReturn(MapPersona(request));
+                        var personaCreate = _unitOfWork.GenericRepository<PersonaNatural>().AddAndReturn(MapPersona(request));
                         await _unitOfWork.Commit();
-                        return new Response<PersonaNatural>($"Se creo registro la persona: {personaeCreate.Nombres} {personaeCreate.Apellidos}", personaeCreate);
+                        return new Response<PersonaNatural>($"Se creo registro la persona: {personaCreate.Nombres} {personaCreate.Apellidos}", personaCreate);
                     }
 
                     return new Response<PersonaNatural>($"Persona con docmuento #: {request.NumeroDocumento} ya existe", 400);

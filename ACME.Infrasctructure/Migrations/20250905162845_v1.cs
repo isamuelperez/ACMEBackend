@@ -159,6 +159,7 @@ namespace ACME.Infrasctructure.Migrations
                     NumeroTarjeta = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CupoAprobado = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     CupoDisponible = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    TotalPagar = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     EstadoTarjeta = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     TitularID = table.Column<int>(type: "int", nullable: false)
                 },
@@ -202,8 +203,7 @@ namespace ACME.Infrasctructure.Migrations
                 columns: table => new
                 {
                     PersonaJuridicaID = table.Column<int>(type: "int", nullable: false),
-                    AccionistaID = table.Column<int>(type: "int", nullable: false),
-                    PersonaID = table.Column<int>(type: "int", nullable: true)
+                    AccionistaID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -215,8 +215,8 @@ namespace ACME.Infrasctructure.Migrations
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Accionistas_Personas_PersonaID",
-                        column: x => x.PersonaID,
+                        name: "FK_Accionistas_Personas_AccionistaID",
+                        column: x => x.AccionistaID,
                         principalTable: "Personas",
                         principalColumn: "ID");
                 });
@@ -245,9 +245,9 @@ namespace ACME.Infrasctructure.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Accionistas_PersonaID",
+                name: "IX_Accionistas_AccionistaID",
                 table: "Accionistas",
-                column: "PersonaID");
+                column: "AccionistaID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_CuentasAhorroTitulares_PersonaID",

@@ -1,5 +1,4 @@
-﻿using ACME.Application.Personas.Create.Judirica;
-using ACME.Application.Shared;
+﻿using ACME.Application.Shared;
 using ACME.Domain.Entities;
 using ACME.Domain.Interfaces;
 using System;
@@ -37,6 +36,32 @@ namespace ACME.Application.CuentaAhorros.Create
                 {
                     await _unitOfWork.Rollback();
                     return new Response<CuentaAhorro>($"Error", 500);
+                }
+            }
+        }
+
+        public async Task<Response<CuentaAhorroTitular>> Handle(CreateCuentaAhorroAssingRequest request)
+        {
+            await _unitOfWork.BeginTransaction();
+            var cuenta = _unitOfWork.GenericRepository<CuentaAhorro>().FindFirstOrDefault(c => c.ID == request.CuentaAhorroID);
+            var persona = _unitOfWork.GenericRepository<Persona>().FindFirstOrDefault(p => p.ID == request.PersonaID);
+
+            if (cuenta is null || persona is null) return new Response<CuentaAhorroTitular>("La cuenta /persona no existe", 400);
+
+            else
+            {
+                try
+                {
+                    var cuentaAssingCreated = _unitOfWork.GenericRepository<CuentaAhorroTitular>()
+                        .AddAndReturn(new CuentaAhorroTitular { CuentaAhorroID=request.CuentaAhorroID, PersonaID = request.PersonaID});
+                    await _unitOfWork.Commit();
+                    return new Response<CuentaAhorroTitular>($"Se asigno la cuenta correctaamente", 201);
+
+                }
+                catch (Exception)
+                {
+                    await _unitOfWork.Rollback();
+                    return new Response<CuentaAhorroTitular>($"Error", 500);
                 }
             }
         }

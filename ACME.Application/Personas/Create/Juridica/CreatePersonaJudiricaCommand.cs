@@ -32,9 +32,9 @@ namespace ACME.Application.Personas.Create.Judirica
                         FindBy(p => p.NIT == request.NIT)?.FirstOrDefault();
                     if (persona is null)
                     {
-                        var personaeCreate = _unitOfWork.GenericRepository<PersonaJuridica>().AddAndReturn(MapPersona(request));
+                        var personaCreate = _unitOfWork.GenericRepository<PersonaJuridica>().AddAndReturn(MapPersona(request));
                         await _unitOfWork.Commit();
-                        return new Response<PersonaJuridica>($"Se registro la persona: {personaeCreate.RazonSocial}", personaeCreate);
+                        return new Response<PersonaJuridica>($"Se registro la persona: {personaCreate.RazonSocial}", personaCreate);
                     }
 
                     return new Response<PersonaJuridica>($"Persona con NIT #: {request.NIT} ya existe", 400);

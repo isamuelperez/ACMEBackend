@@ -30,12 +30,9 @@ namespace ACME.Infrasctructure.Migrations
                     b.Property<int>("AccionistaID")
                         .HasColumnType("int");
 
-                    b.Property<int?>("PersonaID")
-                        .HasColumnType("int");
-
                     b.HasKey("PersonaJuridicaID", "AccionistaID");
 
-                    b.HasIndex("PersonaID");
+                    b.HasIndex("AccionistaID");
 
                     b.ToTable("Accionistas");
                 });
@@ -290,9 +287,11 @@ namespace ACME.Infrasctructure.Migrations
 
             modelBuilder.Entity("ACME.Domain.Entities.Accionista", b =>
                 {
-                    b.HasOne("ACME.Domain.Entities.Persona", "Persona")
+                    b.HasOne("ACME.Domain.Entities.Persona", "Accionist")
                         .WithMany()
-                        .HasForeignKey("PersonaID");
+                        .HasForeignKey("AccionistaID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
 
                     b.HasOne("ACME.Domain.Entities.PersonaJuridica", "PersonaJuridica")
                         .WithMany("Accionistas")
@@ -300,7 +299,7 @@ namespace ACME.Infrasctructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Persona");
+                    b.Navigation("Accionist");
 
                     b.Navigation("PersonaJuridica");
                 });

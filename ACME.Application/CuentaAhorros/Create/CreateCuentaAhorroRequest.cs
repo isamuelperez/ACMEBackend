@@ -15,4 +15,10 @@ namespace ACME.Application.CuentaAhorros.Create
         public decimal SaldoDisponible { get; set; }
         public string ? EstadoCuenta { get; set; }
     }
+
+    public class CreateCuentaAhorroAssingRequest
+    {
+        public int CuentaAhorroID { get; set; }
+        public int PersonaID { get; set; }
+    }
 }

@@ -58,6 +58,11 @@ namespace ACME.Infrasctructure.Data
                 .WithMany(pj => pj.Accionistas)
                 .HasForeignKey(a => a.PersonaJuridicaID)
                 .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<Accionista>()
+                .HasOne(a => a.Accionist)
+                .WithMany()
+                .HasForeignKey(a => a.AccionistaID)
+                .OnDelete(DeleteBehavior.NoAction); 
 
             modelBuilder.Entity<Persona>().Ignore(p => p.Roles);
         }

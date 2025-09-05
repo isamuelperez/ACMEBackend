@@ -1,5 +1,4 @@
-﻿using ACME.Application.Personas.Create.Natural;
-using ACME.Application.TarjetaCreditos.Create;
+﻿using ACME.Application.TarjetaCreditos.Create;
 using ACME.Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -15,7 +14,13 @@ namespace ACMEAPI.Controllers
             _unitOfWork = unitOfWork;
         }
 
-        [HttpPost("CreateTarjetaCredito")]
+        /// <summary>
+        /// EstadoTarjeta: ACTIVA - INACTIVA  /  
+        /// Franquicia: Visa - MasterCard - American Express - Diners
+        /// </summary>
+
+
+        [HttpPost("Create")]
         public async Task<ActionResult> Create(CreateTarjetaCreditoRequest request)
         {
             var response = await new CreateTarjetaCreditoCommand(_unitOfWork).Handle(request);

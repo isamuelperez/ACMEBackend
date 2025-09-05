@@ -22,7 +22,9 @@ namespace ACME.Application.TarjetaCreditos.Create
         {
             await _unitOfWork.BeginTransaction();
 
-            if (request is null) return new Response<TarjetaCredito>("La cuenta es nula", 400);
+            var persona = _unitOfWork.GenericRepository<Persona>().FindFirstOrDefault(p=> p.ID == request.TitularID);
+
+            if (persona is null) return new Response<TarjetaCredito>("La persona no existe", 400);
 
             else
             {
